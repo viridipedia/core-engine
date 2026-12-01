@@ -1,0 +1,21 @@
+CREATE TABLE `plants` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `scientific_name` VARCHAR(150) NOT NULL,
+  `common_name` VARCHAR(150) DEFAULT NULL,
+  `family` VARCHAR(100) NOT NULL COMMENT 'Familya bilgisi (Örn: Poaceae)',
+  `genus` VARCHAR(100) NOT NULL COMMENT 'Cins bilgisi (Örn: Cynodon)',
+  `species` VARCHAR(100) NOT NULL COMMENT 'Tür bilgisi (Örn: dactylon)',
+  `description` TEXT DEFAULT NULL,
+  `sunlight_req` ENUM('Tam Güneş', 'Yarı Gölge', 'Tam Gölge') DEFAULT NULL,
+  `water_req` ENUM('Düşük', 'Orta', 'Yüksek') DEFAULT NULL,
+  `soil_ph_min` DECIMAL(3,1) DEFAULT NULL COMMENT 'Minimum pH toleransı',
+  `soil_ph_max` DECIMAL(3,1) DEFAULT NULL COMMENT 'Maksimum pH toleransı',
+  `is_active` TINYINT(1) DEFAULT 1 COMMENT 'Sistemde aktif/pasif durumu',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_scientific_name` (`scientific_name`),
+  INDEX `idx_family` (`family`),
+  INDEX `idx_genus` (`genus`),
+  INDEX `idx_common_name` (`common_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
